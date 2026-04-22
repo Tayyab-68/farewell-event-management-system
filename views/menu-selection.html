@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+    <title>Menu - Finale</title>
+    <link rel="stylesheet" type="text/css" href="css/bootstrap.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <link href="css/font-awesome.min.css" rel="stylesheet" />
+    <link href="css/style.css" rel="stylesheet" />
+    <link href="css/responsive.css" rel="stylesheet" />
+    <script src="js/jquery-3.4.1.min.js"></script>
+    <script src="js/bootstrap.js"></script>
+</head>
+<body class="sub_page">
+    <div class="container mt-5">
+        <h2>Submit Menu Items</h2>
+        <form id="menuForm" action="/submit-menu" method="POST">
+            <div class="form-group">
+                <label for="itemName">Item Name:</label>
+                <input type="text" class="form-control" id="itemName" name="item_name" required>
+            </div>
+            <div class="form-group">
+                <label for="itemDescription">Item Description:</label>
+                <textarea class="form-control" id="itemDescription" name="item_description" required></textarea>
+            </div>
+            <div class="form-group">
+                <label for="price">Price:</label>
+                <input type="number" class="form-control" id="price" name="price" required>
+            </div>
+            <button type="submit" class="btn btn-primary">Submit Item</button>
+        </form>
+    </div>
+    <script>
+        $(document).ready(function(){
+            $('#menuForm').on('submit', function(e){
+                e.preventDefault();  // Prevent the default form submission
+                $.ajax({
+                    url: $(this).attr('action'),
+                    method: $(this).attr('method'),
+                    data: $(this).serialize(),
+                    success: function(response){
+                        alert('Menu item submitted successfully');
+                        // Optionally clear the form or take other actions
+                    },
+                    error: function(){
+                        alert('Failed to submit the menu item');
+                    }
+                });
+            });
+        });
+    </script>
+  <footer class="footer_section">
+    <div class="container">
+      <p>
+        Designed By: 22i-1938, 22i-2076, 22i-1882
+      </p>
+    </div>
+</footer>
+
+
+</body>
+</html>

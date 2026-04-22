@@ -1,0 +1,21 @@
+{
+  "name": "farewell-event-management-system",
+  "version": "1.0.0",
+  "description": "A full-stack web application for managing university farewell events, built with Node.js, Express, and MySQL.",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js",
+    "dev": "nodemon app.js"
+  },
+  "author": "Tayyab-68",
+  "license": "ISC",
+  "dependencies": {
+    "body-parser": "^1.20.2",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "mysql": "^2.18.1"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.0"
+  }
+}
